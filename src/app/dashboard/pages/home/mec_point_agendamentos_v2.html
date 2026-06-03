@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEC POINT</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --orange: #FF5500;
+    --dark: #1a1a1a;
+    --mid: #2a2a2a;
+    --card-bg: #333333;
+    --light-card: #e8e8e8;
+    --text-light: #f0f0f0;
+    --text-muted: #888;
+    --green: #4caf50;
+    --red: #f44336;
+  }
+  body { font-family: 'Barlow', sans-serif; background: #3a3a3a; color: var(--text-light); min-height: 100vh; }
+
+  /* NAV */
+  nav { background: #1c1c1c; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 56px; border-bottom: 2px solid var(--orange); }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 2px; color: #fff; }
+  nav ul { list-style: none; display: flex; gap: 32px; }
+  nav ul li a { text-decoration: none; color: #aaa; font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; transition: color .2s; }
+  nav ul li a:hover { color: var(--orange); }
+  .nav-avatar { width: 36px; height: 36px; background: var(--orange); border-radius: 50%; cursor: pointer; }
+
+  /* MAIN */
+  main { max-width: 860px; margin: 0 auto; padding: 36px 20px 60px; }
+
+  .search-bar { display: flex; align-items: center; background: #f0f0f0; border-radius: 30px; padding: 10px 20px; margin-bottom: 36px; gap: 10px; }
+  .search-bar input { border: none; background: transparent; flex: 1; font-size: 14px; font-family: 'Barlow', sans-serif; color: #333; outline: none; }
+
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 3px; color: var(--orange); }
+
+  .btn-novo { display: flex; align-items: center; gap: 8px; background: var(--orange); color: #fff; border: none; border-radius: 20px; padding: 8px 18px; font-family: 'Barlow', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: background .2s, transform .15s; }
+  .btn-novo:hover { background: #e04a00; transform: scale(1.03); }
+
+  .appointment-card { background: var(--card-bg); border-radius: 12px; display: flex; overflow: hidden; margin-bottom: 20px; min-height: 180px; position: relative; box-shadow: 0 4px 20px rgba(0,0,0,.4); transition: transform .2s; }
+  .appointment-card:hover { transform: translateY(-2px); }
+
+  .card-car { background: #ddd; width: 260px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 14px 16px; position: relative; overflow: hidden; }
+  .card-car img { width: 100%; object-fit: contain; position: absolute; bottom: 10px; left: 0; padding: 0 10px; }
+  .card-id { font-size: 10px; font-weight: 600; color: #555; letter-spacing: 1px; position: absolute; top: 12px; left: 14px; z-index: 2; }
+
+  .card-info { flex: 1; background: #2d2d2d; padding: 16px 20px; display: flex; flex-direction: column; }
+  .card-info-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .servicos-label { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 2px; color: #fff; }
+  .orange-dot { width: 28px; height: 28px; background: var(--orange); border-radius: 50%; flex-shrink: 0; }
+  .novo-agend-badge { background: #444; border-radius: 16px; padding: 4px 12px; font-size: 10px; font-weight: 600; letter-spacing: 1px; color: #ccc; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+  .novo-agend-badge .dot-badge { width: 8px; height: 8px; background: var(--orange); border-radius: 50%; }
+
+  .detail-grid { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 12px; }
+  .detail-label { color: var(--text-muted); font-weight: 600; letter-spacing: .5px; text-transform: uppercase; font-size: 10px; align-self: center; }
+  .detail-value { color: #ddd; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .status-dot.green { background: var(--green); }
+  .status-dot.red { background: var(--red); }
+
+  .empty-state { text-align: center; padding: 30px; color: var(--text-muted); font-size: 13px; letter-spacing: .5px; }
+
+  /* OVERLAY */
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 100; display: none; align-items: center; justify-content: center; backdrop-filter: blur(2px); }
+  .overlay.active { display: flex; }
+
+  /* MODAL */
+  .modal { background: #2a2a2a; border-radius: 14px; width: 680px; max-width: 96vw; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,.7); animation: slideUp .3s ease; }
+
+  @keyframes slideUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: translateY(0); } }
+
+  .modal-header { display: flex; align-items: center; gap: 16px; padding: 22px 28px 0; }
+  .btn-back { background: none; border: none; cursor: pointer; color: var(--orange); display: flex; align-items: center; font-size: 22px; transition: transform .2s; }
+  .btn-back:hover { transform: translateX(-3px); }
+  .modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px; flex: 1; text-align: center; padding-right: 30px; }
+
+  .modal-body { padding: 24px 28px 32px; display: flex; gap: 24px; }
+
+  /* FORM SIDE */
+  .form-side { flex: 1; display: flex; flex-direction: column; gap: 0; }
+  .form-section-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: var(--orange); text-transform: uppercase; margin-bottom: 14px; padding-bottom: 6px; border-bottom: 1px solid #444; }
+
+  .form-field { background: #3a3a3a; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; cursor: pointer; transition: background .15s; position: relative; }
+  .form-field:hover { background: #404040; }
+  .form-field label { font-size: 10px; color: var(--text-muted); font-weight: 600; letter-spacing: .8px; text-transform: uppercase; display: block; margin-bottom: 2px; }
+  .form-field input, .form-field select, .form-field textarea {
+    background: transparent; border: none; color: #fff; font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 500; width: 100%; outline: none; resize: none;
+  }
+  .form-field select option { background: #333; color: #fff; }
+  .form-field textarea { min-height: 60px; }
+
+  /* CAR PICKER SIDE */
+  .car-side { width: 190px; flex-shrink: 0; }
+  .car-side-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--orange); text-transform: uppercase; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid #444; }
+
+  .car-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .car-option { background: #3a3a3a; border-radius: 10px; padding: 10px 12px; cursor: pointer; border: 2px solid transparent; transition: border-color .2s, background .2s; position: relative; overflow: hidden; }
+  .car-option:hover { background: #404040; }
+  .car-option.selected { border-color: var(--orange); background: #3d2a1a; }
+
+  .car-option-label { font-size: 9px; font-weight: 700; letter-spacing: .8px; color: var(--text-muted); text-transform: uppercase; }
+  .car-option-model { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.1; }
+  .car-option-plate { font-size: 10px; color: var(--orange); font-weight: 600; margin-top: 2px; }
+  .car-option-img { width: 100%; height: 48px; object-fit: contain; margin-top: 6px; }
+
+  .car-option.highlight { background: var(--orange); }
+  .car-option.highlight .car-option-label,
+  .car-option.highlight .car-option-model,
+  .car-option.highlight .car-option-plate { color: #fff; }
+  .car-option.highlight.selected { border-color: #fff; }
+
+  /* SUBMIT */
+  .btn-submit { width: 100%; background: var(--orange); color: #fff; border: none; border-radius: 8px; padding: 13px; font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 3px; cursor: pointer; margin-top: 16px; transition: background .2s; }
+  .btn-submit:hover { background: #e04a00; }
+
+  /* scrollbar */
+  .modal::-webkit-scrollbar { width: 6px; }
+  .modal::-webkit-scrollbar-track { background: #222; }
+  .modal::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">MEC POINT</div>
+  <ul>
+    <li><a href="#">Serviços</a></li>
+    <li><a href="#">Serviços</a></li>
+    <li><a href="#">Envios</a></li>
+    <li><a href="#">Gerenciar</a></li>
+  </ul>
+  <div class="nav-avatar"></div>
+</nav>
+
+<main>
+  <div class="search-bar">
+    <input type="text" placeholder="Buscar agendamento...">
+    <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+  </div>
+
+  <div class="section-header">
+    <span class="section-title">MEUS AGENDAMENTOS</span>
+    <button class="btn-novo" onclick="openModal()">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+      Novo Agendamento
+    </button>
+  </div>
+
+  <!-- Cards -->
+  <div class="appointment-card">
+    <div class="card-car" style="background:#ddd;">
+      <span class="card-id">ID: 827837</span>
+      <img src="https://cdn.motor1.com/images/mgl/6ZOYxo/s1/fiat-pulse-2022.jpg" alt="Fiat Pulse" onerror="this.style.opacity=0">
+    </div>
+    <div class="card-info">
+      <div class="card-info-header">
+        <span class="servicos-label">SERVIÇOS</span>
+        <div class="orange-dot"></div>
+      </div>
+      <div class="detail-grid">
+        <span class="detail-label">Status</span>
+        <span class="detail-value"><span class="status-dot green"></span> Em Andamento</span>
+        <span class="detail-label">Placa</span>
+        <span class="detail-value">TR69-9072</span>
+        <span class="detail-label">Data Início</span>
+        <span class="detail-value">28/02/2025</span>
+        <span class="detail-label">Modelo</span>
+        <span class="detail-value">Fiat Pulse</span>
+        <span class="detail-label">Ano</span>
+        <span class="detail-value">2025</span>
+        <span class="detail-label">Descrição</span>
+        <span class="detail-value">Carro deixado para a revisão</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="appointment-card">
+    <div class="card-car" style="background:#e8e8e8;">
+      <span class="card-id">ID: 1760767</span>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/2023_BYD_Seal_DM-i_Premium_%28China%29%2C_front_8.28.22.jpg/1280px-2023_BYD_Seal_DM-i_Premium_%28China%29%2C_front_8.28.22.jpg" alt="BYD Seal" onerror="this.style.opacity=0">
+    </div>
+    <div class="card-info">
+      <div class="card-info-header">
+        <span class="servicos-label">SERVIÇOS</span>
+        <div class="novo-agend-badge"><span class="dot-badge"></span>Novo Agendamento</div>
+      </div>
+      <div class="detail-grid">
+        <span class="detail-label">Status</span>
+        <span class="detail-value"><span class="status-dot red"></span> Concluído</span>
+        <span class="detail-label">Placa</span>
+        <span class="detail-value">QH62-7642</span>
+        <span class="detail-label">Data Início</span>
+        <span class="detail-value">12/04/2023</span>
+        <span class="detail-label">Modelo</span>
+        <span class="detail-value">BYD Seal</span>
+        <span class="detail-label">Ano</span>
+        <span class="detail-value">2023</span>
+        <span class="detail-label">Descrição</span>
+        <span class="detail-value">Troca de óleo e filtro</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state">Nenhum Outro Agendamento Encontrado</div>
+</main>
+
+<!-- OVERLAY / MODAL -->
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <button class="btn-back" onclick="closeModal()">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      </button>
+      <span class="modal-title">CRIAR CHAMADO</span>
+    </div>
+
+    <div class="modal-body">
+      <!-- FORM -->
+      <div class="form-side">
+        <div class="form-section-label">Informações Básicas</div>
+
+        <div class="form-field">
+          <label>Modelo</label>
+          <input type="text" id="f-modelo" placeholder="Ex: Fiat Pulse" readonly style="cursor:pointer" onclick="this.removeAttribute('readonly');this.focus()">
+        </div>
+
+        <div class="form-field">
+          <label>Categoria</label>
+          <select id="f-categoria">
+            <option value="" disabled selected>Selecione...</option>
+            <option>Revisão Geral</option>
+            <option>Troca de Óleo</option>
+            <option>Freios</option>
+            <option>Suspensão</option>
+            <option>Elétrica</option>
+            <option>Motor</option>
+            <option>Ar-Condicionado</option>
+            <option>Outro</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Data</label>
+          <input type="date" id="f-data">
+        </div>
+
+        <div class="form-field">
+          <label>Hora</label>
+          <input type="time" id="f-hora">
+        </div>
+
+        <div class="form-field">
+          <label>Mecânico</label>
+          <select id="f-mecanico">
+            <option value="" disabled selected>Selecione...</option>
+            <option>Carlos Silva</option>
+            <option>João Mendes</option>
+            <option>Rafael Souza</option>
+            <option>Ana Freitas</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label>Descrição</label>
+          <textarea id="f-descricao" placeholder="Descreva o problema ou serviço..."></textarea>
+        </div>
+
+        <button class="btn-submit" onclick="criarChamado()">CRIAR CHAMADO</button>
+      </div>
+
+      <!-- CAR PICKER -->
+      <div class="car-side">
+        <div class="car-side-label">Meus Carros</div>
+        <div class="car-list">
+
+          <div class="car-option highlight" id="car-0" onclick="selectCar(0, 'Fiat', 'Pulse', 'TR69-9072')">
+            <div class="car-option-label">Meu Carro</div>
+            <div class="car-option-model">FIAT<br>PULSE</div>
+            <div class="car-option-plate">TR69-9072</div>
+            <img class="car-option-img" src="https://cdn.motor1.com/images/mgl/6ZOYxo/s1/fiat-pulse-2022.jpg" alt="Fiat Pulse" onerror="this.style.display='none'">
+          </div>
+
+          <div class="car-option" id="car-1" onclick="selectCar(1, 'BYD', 'Seal', 'QH9C-7642')">
+            <div class="car-option-label">Meu Carro</div>
+            <div class="car-option-model">BYD<br>SEAL</div>
+            <div class="car-option-plate">QH9C-7642</div>
+            <img class="car-option-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/2023_BYD_Seal_DM-i_Premium_%28China%29%2C_front_8.28.22.jpg/1280px-2023_BYD_Seal_DM-i_Premium_%28China%29%2C_front_8.28.22.jpg" alt="BYD Seal" onerror="this.style.display='none'">
+          </div>
+
+          <div class="car-option" id="car-2" onclick="selectCar(2, 'Fiat', 'Pulse', 'TR68-9072')">
+            <div class="car-option-label">Meu Carro</div>
+            <div class="car-option-model">FIAT<br>PULSE</div>
+            <div class="car-option-plate">TR68-9072</div>
+            <img class="car-option-img" src="https://cdn.motor1.com/images/mgl/6ZOYxo/s1/fiat-pulse-2022.jpg" alt="Fiat Pulse" onerror="this.style.display='none'">
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let selectedCar = { marca: 'Fiat', modelo: 'Pulse', placa: 'TR69-9072' };
+
+  function openModal() {
+    document.getElementById('overlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    // pre-select first car
+    document.getElementById('f-modelo').value = selectedCar.marca + ' ' + selectedCar.modelo;
+    document.getElementById('car-0').classList.add('selected');
+  }
+
+  function closeModal() {
+    document.getElementById('overlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('overlay')) closeModal();
+  }
+
+  function selectCar(index, marca, modelo, placa) {
+    document.querySelectorAll('.car-option').forEach((el, i) => {
+      el.classList.remove('selected');
+    });
+    document.getElementById('car-' + index).classList.add('selected');
+    selectedCar = { marca, modelo, placa };
+    document.getElementById('f-modelo').value = marca + ' ' + modelo;
+  }
+
+  function criarChamado() {
+    const categoria = document.getElementById('f-categoria').value;
+    const data = document.getElementById('f-data').value;
+    const hora = document.getElementById('f-hora').value;
+    const mecanico = document.getElementById('f-mecanico').value;
+    const descricao = document.getElementById('f-descricao').value;
+
+    if (!categoria || !data || !hora) {
+      alert('Preencha pelo menos a categoria, data e hora.');
+      return;
+    }
+
+    const id = Math.floor(Math.random() * 9000000 + 1000000);
+    const dataFormatada = data.split('-').reverse().join('/');
+
+    // Add card to list
+    const container = document.querySelector('main');
+    const emptyState = document.querySelector('.empty-state');
+
+    const card = document.createElement('div');
+    card.className = 'appointment-card';
+    card.style.animation = 'slideUp .3s ease';
+    card.innerHTML = `
+      <div class="card-car" style="background:#ddd;">
+        <span class="card-id">ID: ${id}</span>
+      </div>
+      <div class="card-info">
+        <div class="card-info-header">
+          <span class="servicos-label">SERVIÇOS</span>
+          <div class="orange-dot"></div>
+        </div>
+        <div class="detail-grid">
+          <span class="detail-label">Status</span>
+          <span class="detail-value"><span class="status-dot green"></span> Em Andamento</span>
+          <span class="detail-label">Placa</span>
+          <span class="detail-value">${selectedCar.placa}</span>
+          <span class="detail-label">Data Início</span>
+          <span class="detail-value">${dataFormatada}</span>
+          <span class="detail-label">Modelo</span>
+          <span class="detail-value">${selectedCar.marca} ${selectedCar.modelo}</span>
+          <span class="detail-label">Hora</span>
+          <span class="detail-value">${hora}</span>
+          <span class="detail-label">Categoria</span>
+          <span class="detail-value">${categoria}</span>
+          ${mecanico ? `<span class="detail-label">Mecânico</span><span class="detail-value">${mecanico}</span>` : ''}
+          ${descricao ? `<span class="detail-label">Descrição</span><span class="detail-value">${descricao}</span>` : ''}
+        </div>
+      </div>
+    `;
+
+    container.insertBefore(card, emptyState);
+
+    // Reset form
+    document.getElementById('f-categoria').value = '';
+    document.getElementById('f-data').value = '';
+    document.getElementById('f-hora').value = '';
+    document.getElementById('f-mecanico').value = '';
+    document.getElementById('f-descricao').value = '';
+
+    closeModal();
+  }
+</script>
+</body>
+</html>

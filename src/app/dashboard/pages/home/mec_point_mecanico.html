@@ -1,0 +1,385 @@
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --orange:#FF5500;
+  --bg:#2a2a2a;
+  --card:#333;
+  --card2:#3a3a3a;
+  --border:#444;
+  --muted:#888;
+  --text:#f0f0f0;
+  --green:#4caf50;
+  --yellow:#f9a825;
+  --red:#f44336;
+  --blue:#2196f3;
+}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap');
+
+nav{background:#1c1c1c;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:56px;border-bottom:2px solid var(--orange)}
+.logo{font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:2px;color:#fff}
+nav ul{list-style:none;display:flex;gap:28px}
+nav ul li a{text-decoration:none;color:#aaa;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:color .2s}
+nav ul li a:hover{color:var(--orange)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-avatar{width:34px;height:34px;background:var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;cursor:pointer}
+.badge-notif{background:var(--orange);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+
+main{display:flex;min-height:calc(100vh - 56px)}
+
+/* SIDEBAR */
+aside{width:220px;background:#1e1e1e;border-right:1px solid var(--border);display:flex;flex-direction:column;padding:24px 0;flex-shrink:0}
+.aside-label{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;padding:0 20px 8px}
+.aside-item{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:13px;font-weight:500;color:#aaa;cursor:pointer;transition:background .15s,color .15s;border-left:3px solid transparent}
+.aside-item:hover{background:#2a2a2a;color:#fff}
+.aside-item.active{background:#2a2a2a;color:var(--orange);border-left-color:var(--orange)}
+.aside-item i{font-size:17px}
+.aside-divider{height:1px;background:var(--border);margin:12px 16px}
+.aside-count{margin-left:auto;background:#444;border-radius:10px;padding:2px 7px;font-size:10px;font-weight:700;color:#ccc}
+.aside-count.orange{background:var(--orange);color:#fff}
+
+/* CONTENT */
+.content{flex:1;padding:28px 32px;overflow-y:auto}
+
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.page-title{font-family:'Bebas Neue',cursive;font-size:26px;letter-spacing:3px;color:var(--orange)}
+.header-right{display:flex;gap:10px;align-items:center}
+
+/* STATS ROW */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.stat-card{background:var(--card);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.stat-num{font-family:'Bebas Neue',cursive;font-size:32px;line-height:1}
+.stat-label{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.stat-card.orange .stat-num{color:var(--orange)}
+.stat-card.green .stat-num{color:var(--green)}
+.stat-card.yellow .stat-num{color:var(--yellow)}
+.stat-card.blue .stat-num{color:var(--blue)}
+
+/* FILTER TABS */
+.filter-tabs{display:flex;gap:6px;margin-bottom:20px}
+.tab{padding:7px 16px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;border:1px solid var(--border);color:#aaa;background:transparent;transition:all .2s}
+.tab.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+.tab:hover:not(.active){border-color:#666;color:#ddd}
+
+/* CHAMADO CARD */
+.chamado-card{background:var(--card);border-radius:12px;padding:20px;margin-bottom:14px;display:flex;gap:20px;align-items:flex-start;transition:transform .2s,box-shadow .2s;cursor:pointer;border:1px solid transparent}
+.chamado-card:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(0,0,0,.4);border-color:var(--border)}
+.chamado-card.urgent{border-left:3px solid var(--orange)}
+
+.car-thumb{width:100px;height:70px;background:#444;border-radius:8px;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.car-thumb img{width:100%;height:100%;object-fit:cover}
+.car-thumb-placeholder{font-size:28px;color:#666}
+
+.chamado-body{flex:1}
+.chamado-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.chamado-id{font-size:11px;color:var(--muted);font-weight:600}
+.status-badge{border-radius:12px;padding:3px 10px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;display:flex;align-items:center;gap:5px}
+.status-badge .dot{width:6px;height:6px;border-radius:50%}
+.status-badge.andamento{background:#1b3a1b;color:#6fcf6f}
+.status-badge.andamento .dot{background:var(--green)}
+.status-badge.pendente{background:#3a2e0f;color:#f9c84a}
+.status-badge.pendente .dot{background:var(--yellow)}
+.status-badge.concluido{background:#1a1a3a;color:#79aef2}
+.status-badge.concluido .dot{background:var(--blue)}
+.status-badge.urgente{background:#3a1a1a;color:#f07070}
+.status-badge.urgente .dot{background:var(--red)}
+
+.chamado-title{font-size:15px;font-weight:700;margin-bottom:4px}
+.chamado-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 16px;font-size:11px;color:var(--muted);margin-bottom:10px}
+.chamado-meta span b{color:#ccc;font-weight:600}
+.chamado-desc{font-size:12px;color:#aaa;background:var(--card2);border-radius:6px;padding:8px 12px;border-left:2px solid var(--border)}
+
+.chamado-actions{display:flex;flex-direction:column;gap:8px;flex-shrink:0;align-items:flex-end}
+.btn-action{border:none;border-radius:8px;padding:8px 14px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:'Barlow',sans-serif;transition:opacity .2s}
+.btn-action:hover{opacity:.85}
+.btn-iniciar{background:var(--orange);color:#fff}
+.btn-concluir{background:var(--green);color:#fff}
+.btn-ver{background:#444;color:#ddd}
+.btn-hist{background:transparent;color:var(--muted);border:1px solid var(--border);padding:6px 12px;font-size:10px}
+
+/* MODAL DETALHE */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;display:none;align-items:center;justify-content:center;backdrop-filter:blur(2px)}
+.overlay.active{display:flex}
+.modal{background:#2a2a2a;border-radius:14px;width:580px;max-width:96vw;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.8);animation:slideUp .3s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.modal-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.modal-head-title{font-family:'Bebas Neue',cursive;font-size:20px;letter-spacing:2px;flex:1}
+.btn-close{background:none;border:none;color:#aaa;cursor:pointer;font-size:20px;line-height:1;padding:2px 6px;border-radius:4px;transition:background .15s}
+.btn-close:hover{background:#444}
+.modal-body{padding:24px}
+.modal-section{margin-bottom:20px}
+.modal-section-label{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--orange);text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-field{background:var(--card2);border-radius:8px;padding:10px 14px}
+.modal-field label{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.8px;text-transform:uppercase;display:block;margin-bottom:2px}
+.modal-field p{font-size:13px;font-weight:600;color:#ddd}
+.timeline{display:flex;flex-direction:column;gap:10px}
+.tl-item{display:flex;gap:12px;align-items:flex-start}
+.tl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.tl-dot.green{background:var(--green)}
+.tl-dot.orange{background:var(--orange)}
+.tl-dot.muted{background:#555}
+.tl-text{font-size:12px;color:#aaa}
+.tl-text b{color:#ccc;font-weight:600}
+.status-select{background:#3a3a3a;border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:#fff;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;width:100%;cursor:pointer;margin-top:10px}
+.btn-save{width:100%;background:var(--orange);color:#fff;border:none;border-radius:8px;padding:13px;font-family:'Bebas Neue',cursive;font-size:18px;letter-spacing:3px;cursor:pointer;margin-top:14px;transition:background .2s}
+.btn-save:hover{background:#e04a00}
+
+.empty{text-align:center;padding:40px;color:var(--muted);font-size:13px}
+</style>
+
+<nav>
+  <div class="logo">MEC POINT</div>
+  <ul>
+    <li><a href="#" class="active">Chamados</a></li>
+    <li><a href="#">Histórico</a></li>
+    <li><a href="#">Clientes</a></li>
+    <li><a href="#">Relatórios</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="badge-notif">3</div>
+    <div class="nav-avatar">CS</div>
+  </div>
+</nav>
+
+<main>
+  <aside>
+    <div class="aside-label">Menu</div>
+    <div class="aside-item active" onclick="filterTab('todos')">
+      <i class="ti ti-tools"></i> Meus Chamados <span class="aside-count orange" id="sc-todos">4</span>
+    </div>
+    <div class="aside-item" onclick="filterTab('pendente')">
+      <i class="ti ti-clock"></i> Pendentes <span class="aside-count" id="sc-pendente">1</span>
+    </div>
+    <div class="aside-item" onclick="filterTab('andamento')">
+      <i class="ti ti-settings"></i> Em Andamento <span class="aside-count" id="sc-andamento">2</span>
+    </div>
+    <div class="aside-item" onclick="filterTab('urgente')">
+      <i class="ti ti-alert-triangle"></i> Urgentes <span class="aside-count" id="sc-urgente">1</span>
+    </div>
+    <div class="aside-divider"></div>
+    <div class="aside-label">Histórico</div>
+    <div class="aside-item" onclick="filterTab('concluido')">
+      <i class="ti ti-circle-check"></i> Concluídos <span class="aside-count" id="sc-concluido">1</span>
+    </div>
+    <div class="aside-divider"></div>
+    <div class="aside-label">Conta</div>
+    <div class="aside-item"><i class="ti ti-user"></i> Carlos Silva</div>
+    <div class="aside-item"><i class="ti ti-logout"></i> Sair</div>
+  </aside>
+
+  <div class="content">
+    <div class="page-header">
+      <span class="page-title" id="page-title-label">TODOS OS CHAMADOS</span>
+      <div class="header-right">
+        <span style="font-size:12px;color:var(--muted)">Mecânico: <b style="color:#ddd">Carlos Silva</b></span>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat-card orange"><div class="stat-num">4</div><div class="stat-label">Total Abertos</div></div>
+      <div class="stat-card yellow"><div class="stat-num">1</div><div class="stat-label">Pendentes</div></div>
+      <div class="stat-card green"><div class="stat-num">2</div><div class="stat-label">Em Andamento</div></div>
+      <div class="stat-card blue"><div class="stat-num">1</div><div class="stat-label">Concluídos hoje</div></div>
+    </div>
+
+    <!-- FILTER TABS -->
+    <div class="filter-tabs">
+      <button class="tab active" onclick="filterTab('todos')">Todos</button>
+      <button class="tab" onclick="filterTab('urgente')">🔴 Urgentes</button>
+      <button class="tab" onclick="filterTab('pendente')">Pendentes</button>
+      <button class="tab" onclick="filterTab('andamento')">Em Andamento</button>
+      <button class="tab" onclick="filterTab('concluido')">Concluídos</button>
+    </div>
+
+    <!-- CARDS -->
+    <div id="chamados-list"></div>
+  </div>
+</main>
+
+<!-- MODAL DETALHE -->
+<div class="overlay" id="overlay" onclick="handleOvClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <span class="modal-head-title" id="m-title">CHAMADO #000000</span>
+      <button class="btn-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-label">Dados do Veículo</div>
+        <div class="modal-grid">
+          <div class="modal-field"><label>Modelo</label><p id="m-modelo">—</p></div>
+          <div class="modal-field"><label>Placa</label><p id="m-placa">—</p></div>
+          <div class="modal-field"><label>Ano</label><p id="m-ano">—</p></div>
+          <div class="modal-field"><label>Cliente</label><p id="m-cliente">—</p></div>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Serviço</div>
+        <div class="modal-grid">
+          <div class="modal-field"><label>Categoria</label><p id="m-cat">—</p></div>
+          <div class="modal-field"><label>Data Entrada</label><p id="m-data">—</p></div>
+          <div class="modal-field" style="grid-column:1/-1"><label>Descrição</label><p id="m-desc" style="font-weight:400;color:#aaa;font-size:12px">—</p></div>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Histórico do Chamado</div>
+        <div class="timeline" id="m-timeline"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Atualizar Status</div>
+        <select class="status-select" id="m-status-sel">
+          <option value="pendente">Pendente</option>
+          <option value="andamento">Em Andamento</option>
+          <option value="concluido">Concluído</option>
+        </select>
+        <button class="btn-save" onclick="salvarStatus()">SALVAR ATUALIZAÇÃO</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+<script>
+const CLIENTES = ['João Pereira', 'Maria Souza', 'Pedro Alves', 'Ana Lima'];
+let chamados = [
+  {id:'1827391', modelo:'Fiat Pulse', placa:'TR69-9072', ano:'2025', cliente:'João Pereira', cat:'Revisão Geral', data:'28/05/2025', status:'andamento', desc:'Carro deixado para revisão completa dos 30.000 km. Verificar freios dianteiros.',timeline:[{dot:'muted',txt:'<b>28/05</b> — Chamado aberto pelo cliente'},{dot:'orange',txt:'<b>29/05</b> — Recebido na oficina por Carlos Silva'},{dot:'green',txt:'<b>03/06</b> — Em andamento: troca de óleo realizada'}]},
+  {id:'1760767', modelo:'BYD Seal', placa:'QH62-7642', ano:'2023', cliente:'Maria Souza', cat:'Troca de Óleo', data:'01/06/2025', status:'pendente', desc:'Cliente reportou barulho no motor. Aguardando diagnóstico inicial.',timeline:[{dot:'muted',txt:'<b>01/06</b> — Chamado aberto pelo cliente'},{dot:'muted',txt:'<b>02/06</b> — Aguardando atribuição de mecânico'}]},
+  {id:'2039182', modelo:'Chevrolet Onix', placa:'MNE-5A21', ano:'2022', cliente:'Pedro Alves', cat:'Freios', data:'02/06/2025', status:'urgente', desc:'Pedal de freio afundando. Cliente relatou falha ao frear em alta velocidade. URGENTE.',timeline:[{dot:'muted',txt:'<b>02/06</b> — Chamado aberto com prioridade urgente'},{dot:'orange',txt:'<b>02/06</b> — Atribuído a Carlos Silva'}]},
+  {id:'2140023', modelo:'Hyundai HB20', placa:'RTY-3B88', ano:'2021', cliente:'Ana Lima', cat:'Ar-Condicionado', data:'30/05/2025', status:'andamento', desc:'Sistema de ar-condicionado não resfria adequadamente. Suspeita de gás.',timeline:[{dot:'muted',txt:'<b>30/05</b> — Chamado aberto'},{dot:'orange',txt:'<b>31/05</b> — Diagnóstico: recarga de gás necessária'},{dot:'green',txt:'<b>03/06</b> — Recarga realizada, aguardando teste final'}]},
+  {id:'1920834', modelo:'Fiat Pulse', placa:'TR68-9072', ano:'2024', cliente:'João Pereira', cat:'Suspensão', data:'25/05/2025', status:'concluido', desc:'Troca de amortecedores dianteiros e traseiros. Serviço concluído com sucesso.',timeline:[{dot:'muted',txt:'<b>25/05</b> — Chamado aberto'},{dot:'orange',txt:'<b>26/05</b> — Peças verificadas e encomendadas'},{dot:'green',txt:'<b>28/05</b> — Serviço concluído. Entregue ao cliente'}]},
+];
+let currentFilter = 'todos';
+let openId = null;
+
+function statusInfo(s){
+  if(s==='andamento') return {cls:'andamento',label:'Em Andamento'};
+  if(s==='pendente') return {cls:'pendente',label:'Pendente'};
+  if(s==='urgente') return {cls:'urgente',label:'URGENTE'};
+  if(s==='concluido') return {cls:'concluido',label:'Concluído'};
+  return {cls:'muted',label:s};
+}
+
+function primaryBtn(c){
+  if(c.status==='pendente') return `<button class="btn-action btn-iniciar" onclick="iniciarChamado('${c.id}',event)"><i class="ti ti-player-play"></i> Iniciar</button>`;
+  if(c.status==='andamento'||c.status==='urgente') return `<button class="btn-action btn-concluir" onclick="concluirChamado('${c.id}',event)"><i class="ti ti-check"></i> Concluir</button>`;
+  return '';
+}
+
+function renderList(){
+  const list = document.getElementById('chamados-list');
+  const filtered = currentFilter==='todos' ? chamados : chamados.filter(c=>c.status===currentFilter);
+  if(!filtered.length){list.innerHTML='<div class="empty">Nenhum chamado encontrado.</div>';return;}
+  list.innerHTML = filtered.map(c=>{
+    const {cls,label} = statusInfo(c.status);
+    const urgent = c.status==='urgente' ? ' urgent':'';
+    return `
+    <div class="chamado-card${urgent}" onclick="openModal('${c.id}')">
+      <div class="car-thumb"><i class="ti ti-car car-thumb-placeholder"></i></div>
+      <div class="chamado-body">
+        <div class="chamado-top">
+          <span class="chamado-id">ID: ${c.id}</span>
+          <span class="status-badge ${cls}"><span class="dot"></span>${label}</span>
+          <span style="font-size:11px;color:var(--muted)">${c.cat}</span>
+        </div>
+        <div class="chamado-title">${c.modelo} <span style="font-weight:400;color:var(--muted)">${c.placa}</span></div>
+        <div class="chamado-meta">
+          <span><b>Cliente:</b> ${c.cliente}</span>
+          <span><b>Entrada:</b> ${c.data}</span>
+          <span><b>Ano:</b> ${c.ano}</span>
+        </div>
+        <div class="chamado-desc">${c.desc}</div>
+      </div>
+      <div class="chamado-actions">
+        ${primaryBtn(c)}
+        <button class="btn-action btn-ver" onclick="openModal('${c.id}',event)"><i class="ti ti-eye"></i> Detalhes</button>
+      </div>
+    </div>`;
+  }).join('');
+  updateCounts();
+}
+
+function updateCounts(){
+  ['todos','pendente','andamento','urgente','concluido'].forEach(s=>{
+    const el = document.getElementById('sc-'+s);
+    if(el) el.textContent = s==='todos' ? chamados.filter(c=>c.status!=='concluido').length : chamados.filter(c=>c.status===s).length;
+  });
+}
+
+function filterTab(f){
+  currentFilter = f;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.aside-item').forEach(t=>t.classList.remove('active'));
+  const titles = {todos:'TODOS OS CHAMADOS',urgente:'⚠ URGENTES',pendente:'PENDENTES',andamento:'EM ANDAMENTO',concluido:'CONCLUÍDOS'};
+  document.getElementById('page-title-label').textContent = titles[f]||'CHAMADOS';
+  renderList();
+}
+
+function openModal(id, e){
+  if(e) e.stopPropagation();
+  const c = chamados.find(x=>x.id===id);
+  if(!c) return;
+  openId = id;
+  document.getElementById('m-title').textContent = 'CHAMADO #'+c.id;
+  document.getElementById('m-modelo').textContent = c.modelo;
+  document.getElementById('m-placa').textContent = c.placa;
+  document.getElementById('m-ano').textContent = c.ano;
+  document.getElementById('m-cliente').textContent = c.cliente;
+  document.getElementById('m-cat').textContent = c.cat;
+  document.getElementById('m-data').textContent = c.data;
+  document.getElementById('m-desc').textContent = c.desc;
+  document.getElementById('m-status-sel').value = c.status==='urgente'?'andamento':c.status;
+  document.getElementById('m-timeline').innerHTML = c.timeline.map(t=>`
+    <div class="tl-item"><div class="tl-dot ${t.dot}"></div><div class="tl-text">${t.txt}</div></div>`).join('');
+  document.getElementById('overlay').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('active');
+  document.body.style.overflow='';
+  openId=null;
+}
+
+function handleOvClick(e){if(e.target===document.getElementById('overlay'))closeModal();}
+
+function iniciarChamado(id,e){
+  e&&e.stopPropagation();
+  const c=chamados.find(x=>x.id===id);
+  if(!c)return;
+  c.status='andamento';
+  const now=new Date();
+  const d=`${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}`;
+  c.timeline.push({dot:'orange',txt:`<b>${d}</b> — Serviço iniciado por Carlos Silva`});
+  renderList();
+}
+
+function concluirChamado(id,e){
+  e&&e.stopPropagation();
+  const c=chamados.find(x=>x.id===id);
+  if(!c)return;
+  c.status='concluido';
+  const now=new Date();
+  const d=`${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}`;
+  c.timeline.push({dot:'green',txt:`<b>${d}</b> — Serviço concluído por Carlos Silva`});
+  renderList();
+}
+
+function salvarStatus(){
+  if(!openId)return;
+  const sel=document.getElementById('m-status-sel').value;
+  const c=chamados.find(x=>x.id===openId);
+  if(!c)return;
+  c.status=sel;
+  const now=new Date();
+  const d=`${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}`;
+  const labels={pendente:'Status atualizado para Pendente',andamento:'Serviço iniciado',concluido:'Serviço concluído'};
+  c.timeline.push({dot:sel==='concluido'?'green':'orange',txt:`<b>${d}</b> — ${labels[sel]} por Carlos Silva`});
+  closeModal();
+  renderList();
+}
+
+renderList();
+</script>
